@@ -14,8 +14,8 @@ par exemple `![question 2](reponses/question-2.jpg)`.
 
 | Lancement | Total obtenu | Total attendu |
 |-----------|--------------|---------------|
-| 1         |              |               |
-| 2         |              |               |
+| 1         | 2217149      | 3000000       |
+| 2         | 2075551      | 3000000       |
 | 3         |              |               |
 
 ### Question 2
