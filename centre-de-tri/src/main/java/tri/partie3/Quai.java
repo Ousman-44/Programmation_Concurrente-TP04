@@ -24,8 +24,8 @@ public class Quai {
      * Renvoie true si le quai est réservé, false s'il est resté occupé.
      */
     public boolean essayerDeReserver(long delai) throws InterruptedException {
-        // TODO (question 12)
-        throw new UnsupportedOperationException("essayerDeReserver : à écrire (question 12)");
+        return verrou.tryLock(delai, TimeUnit.MILLISECONDS);
+        
     }
 
     /** Libère le quai. */

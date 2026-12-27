@@ -34,15 +34,37 @@ Il ne s'attende pas grâce au fait que les verrous prennent en compte seulement 
 Les deux trieurs attendent car le tapis est vide. Lorsqu'un camion dépose un colis, notifyAll() réveille les deux trieurs. Le premier récupère le colis et le tapis redevient vide. Avec if, le deuxième tente de récupérer un colis inexistant, ce qui provoque une erreur. Avec while, il vérifie à nouveau la condition et retourne en attente jusqu'au prochain colis où il sera réveillé.
 ![alt text](image-2.png)
 ### Question 9
-
+Les trieurs ne sont jamais réveillés et restent donc en wait(). Rien ne se passe.
 ### Question 10
-
+Fermeture du tapis après avoir démaré les camions -> Les camions risquent de vouloir déposer des colis alors que le tapis est déjà fermé. Cela provoque une IllegalStateException et tous les colis ne sont pas traités.
+Attendre la fin des trieurs avant de fermer le tapis -> Les trieurs restent en attente lorsque le tapis est vide, car celui-ci est toujours ouvert. Le thread principal reste bloqué sur join() et ne peut donc jamais atteindre l'instruction tapis.fermer().
 ## Partie 3 – Les chariots et les quais
 
 ### Question 11
+Il y a une seule palette déplacée à t=1s, seul le chariot 4 a effectué 1 déplacement, le processus se bloque. Ce problème s'appelle un interblocage.
 
+Found one Java-level deadlock:
+=============================
+"chariot-0":
+  waiting for ownable synchronizer 0x0000000624a3e568,
+  which is held by "chariot-3"
+
+"chariot-3":
+  waiting for ownable synchronizer 0x0000000624a3e5e0,
+  which is held by "chariot-2"
+
+"chariot-2":
+  waiting for ownable synchronizer 0x0000000624a3e568,
+  which is held by "chariot-3"
+
+Found 1 deadlock.
+
+![alt text](image-3.png)
 ### Question 15
+Le bloc finally garantit la libération des quais, même lorsqu'une exception se produit.
 
+Par exemple, si un chariot ayant réservé deux quais est interrompu pendant Thread.sleep(2), une InterruptedException est déclenchée. Sans finally, les appels à liberer() ne sont pas exécutés et les quais restent verrouillés définitivement. Avec finally, les verrous sont libérés avant l'arrêt du chariot.
+![alt text](image-4.png)
 ### Question 16
 
 ## Partie 4 – La grille des tarifs

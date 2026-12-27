@@ -31,8 +31,15 @@ public class Partie3 {
             avant = total;
         }
 
-        // TODO (question 14) : arrêter les chariots avec interrupt(), puis attendre leur fin avec join().
+        // Demander l'arrêt de tous les chariots
+        for (Chariot c : chariots) {
+            c.interrupt();
+        }
 
+        // Attendre leur arrêt
+        for (Chariot c : chariots) {
+            c.join();
+        }
         int palettes = 0;
         for (Quai q : quais) {
             System.out.println(q + " : " + q.getPalettes() + " palettes");
