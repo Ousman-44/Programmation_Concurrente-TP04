@@ -23,6 +23,28 @@ public class Partie2 {
 
         // TODO (question 6) : démarrer les camions et les trieurs, attendre la fin des camions,
         // fermer le tapis, puis attendre la fin des trieurs.
+        // Démarrer les camions
+        for (Thread t : filsCamions) {
+            t.start();
+        }
+
+        // Démarrer les trieurs
+        for (Trieur t : trieurs) {
+            t.start();
+        }
+
+        // Attendre la fin des camions
+        for (Thread t : filsCamions) {
+            t.join();
+        }
+
+        // Fermer le tapis
+        tapis.fermer();
+
+        // Attendre la fin des trieurs
+        for (Trieur t : trieurs) {
+            t.join();
+        }
 
         int nombre = 0;
         long poids = 0;

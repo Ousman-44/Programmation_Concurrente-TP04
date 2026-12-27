@@ -22,13 +22,17 @@ par exemple `![question 2](reponses/question-2.jpg)`.
 Le problème est que les instructions qui ajoutent ne sont pas indivisible, donc un thread peut intervenir entre les 2. Par Exemple, prenons le cas ou la valeur initiale est à 10, le deuxième trieur récupère la valeur 10 alors qu'elle est en cours de modification, donc lorsqu'il l'incrémente, il ne prends pas en compte la modification que trieur 1 a fait.
 ![alt text](image.png)
 ### Question 4
-
+Il ne s'attende pas grâce au fait que les verrous prennent en compte seulement leur ville. La méthode synchronized() directment sur les méthodes aurait constitué un verrous de l'objet CompteurVilles. Il n'aurait permis qu'à 1 trieur d'ajouter, peut importe la ville. On aurait donc eu des trieurs de ville différentes ne pouvant pas travailler en simultané.
 ## Partie 2 – Le tapis roulant
 
 ### Question 7
-
+Étudiant 20231871 : 3 trieurs, 4 camions de 1750 colis, un tapis de 5 places, 3 quais de 9 palettes, 5 chariots, 28000000 colis dans la journée
+1. Colis sur le tapis : 5 / 5. État du camion : WAITING -> En attente, le camion ne peut pas poser d'autres colis car le tapis est plein donc il attend que les trieurs fassent de ma place
+2. Colis sur le tapis : 0. État du camion : TERMINATED -> Terminé, le camion a déposé tout ses colis, son processus est terminé. État du trieur : WAITING -> En attente, les trieures attendent que de nouveaux colis soient déposés sur le tapis
+3. Après fermer() : état du trieur : TERMINATED -> Terminé, le tapis étant fermé, les colis ne doivent plus être triés, fin de processus, trieur : 6 colis, 6 kg
 ### Question 8
-
+Les deux trieurs attendent car le tapis est vide. Lorsqu'un camion dépose un colis, notifyAll() réveille les deux trieurs. Le premier récupère le colis et le tapis redevient vide. Avec if, le deuxième tente de récupérer un colis inexistant, ce qui provoque une erreur. Avec while, il vérifie à nouveau la condition et retourne en attente jusqu'au prochain colis où il sera réveillé.
+![alt text](image-2.png)
 ### Question 9
 
 ### Question 10

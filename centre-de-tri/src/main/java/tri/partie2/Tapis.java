@@ -1,6 +1,8 @@
 package tri.partie2;
 
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 
 import tri.Colis;
 
@@ -21,24 +23,42 @@ public class Tapis {
      * Pose un colis au bout du tapis. Si le tapis est plein, attend qu'une place se libère.
      * Lance une IllegalStateException si le tapis est fermé.
      */
-    public void deposer(Colis c) throws InterruptedException {
-        // TODO (question 5)
-        throw new UnsupportedOperationException("deposer : à écrire (question 5)");
+    public synchronized void deposer(Colis c) throws InterruptedException {
+        while (colis.size() >= capacite && !ferme) {
+            wait();
+        }
+
+        if (ferme) {
+            throw new IllegalStateException("Le tapis est fermé");
+        }
+
+        colis.addLast(c);
+        notifyAll();
     }
 
     /**
      * Prend le colis le plus ancien du tapis. Si le tapis est vide, attend qu'un colis arrive.
      * Renvoie null quand le tapis est fermé et vide : la journée est finie.
      */
-    public Colis prendre() throws InterruptedException {
-        // TODO (question 5)
-        throw new UnsupportedOperationException("prendre : à écrire (question 5)");
+    public synchronized Colis prendre() throws InterruptedException {
+        while (colis.isEmpty() && !ferme) {
+            wait();
+        }
+
+        if (colis.isEmpty() && ferme) {
+            return null;
+        }
+
+        Colis c = colis.removeFirst();
+        notifyAll();
+
+        return c;    
     }
 
     /** Ferme le tapis : plus aucun colis n'arrivera. Appelée quand tous les camions sont vides. */
-    public void fermer() {
-        // TODO (question 5)
-        throw new UnsupportedOperationException("fermer : à écrire (question 5)");
+    public synchronized void fermer() {
+        ferme = true;
+        notifyAll();
     }
 
     /** Le nombre de colis sur le tapis. */
