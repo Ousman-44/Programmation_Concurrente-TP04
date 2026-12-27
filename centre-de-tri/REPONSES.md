@@ -81,7 +81,15 @@ L'attente aléatoire permet d'éviter que les chariots tentent systématiquement
 sans verrou         :  2055 lectures par seconde,  1022 prix faux,  201 changements de grille
 ![alt text](image-5.png)
 ### Question 19
+sans verrou         :  2016 lectures par seconde,   944 prix faux,  205 changements de grille
+synchronized        :   584 lectures par seconde,     0 prix faux,   34 changements de grille
+lecture / écriture  :  1514 lectures par seconde,     0 prix faux,  165 changements de grille
 
+Nombre de lectures -> avec synchronized, les trieurs doivent lire la grille chacun leur tour (concurrentiel), tandis que le verrou lecture/écriture permet aux trois trieurs de lire simultanément (parallélisme). Il est donc plus performant en nombre de lectures par seconde.
+
+Nombre de changements -> avec synchronized, le directeur est davantage en concurrence avec les trieurs pour obtenir le verrou. Dans cette exécution, le verrou lecture/écriture lui permet de réaliser davantage de modifications (165 contre 34).
+
+Les deux solutions garantissent ici la cohérence des tarifs, puisqu'aucun prix faux n'est obtenu. Le verrou lecture/écriture offre cependant de meilleures performances sur cet essai.
 ## Partie 5 – Le bilan de la journée
 
 ### Question 21
