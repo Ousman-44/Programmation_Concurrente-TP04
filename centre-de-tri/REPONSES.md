@@ -16,10 +16,11 @@ par exemple `![question 2](reponses/question-2.jpg)`.
 |-----------|--------------|---------------|
 | 1         | 2217149      | 3000000       |
 | 2         | 2075551      | 3000000       |
-| 3         |              |               |
+| 3         | 2161038      | 3000000       |
 
 ### Question 2
-
+Le problème est que les instructions qui ajoutent ne sont pas indivisible, donc un thread peut intervenir entre les 2. Par Exemple, prenons le cas ou la valeur initiale est à 10, le deuxième trieur récupère la valeur 10 alors qu'elle est en cours de modification, donc lorsqu'il l'incrémente, il ne prends pas en compte la modification que trieur 1 a fait.
+![alt text](image.png)
 ### Question 4
 
 ## Partie 2 – Le tapis roulant
