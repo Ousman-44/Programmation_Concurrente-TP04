@@ -66,11 +66,20 @@ Le bloc finally garantit la libération des quais, même lorsqu'une exception se
 Par exemple, si un chariot ayant réservé deux quais est interrompu pendant Thread.sleep(2), une InterruptedException est déclenchée. Sans finally, les appels à liberer() ne sont pas exécutés et les quais restent verrouillés définitivement. Avec finally, les verrous sont libérés avant l'arrêt du chariot.
 ![alt text](image-4.png)
 ### Question 16
+chariot-0 : 137 déplacements, 168 reculs
+chariot-1 : 141 déplacements, 154 reculs
+chariot-2 : 148 déplacements, 147 reculs
+chariot-3 : 140 déplacements, 153 reculs
+chariot-4 : 149 déplacements, 151 reculs
 
+Si un chariot échoue systématiquement à réserver les quais parce que les autres chariots les obtiennent avant lui. Ce phénomène s'appelle la famine (starvation).
+
+L'attente aléatoire permet d'éviter que les chariots tentent systématiquement de réserver les mêmes quais au même moment. Elle réduit ainsi les risques de conflits répétés et de famine, sans toutefois garantir son absence.
 ## Partie 4 – La grille des tarifs
 
 ### Question 17
-
+sans verrou         :  2055 lectures par seconde,  1022 prix faux,  201 changements de grille
+![alt text](image-5.png)
 ### Question 19
 
 ## Partie 5 – Le bilan de la journée
